@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Document Automation</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docxtemplater/3.37.0/docxtemplater.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.6.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Progress Steps -->
+        <div class="progress-container">
+            <div class="step-indicator">
+                <div class="step active" id="step1">
+                    <div class="step-number">1</div>
+                    <span class="step-label">Upload</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" id="step2">
+                    <div class="step-number">2</div>
+                    <span class="step-label">Fill Data</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" id="step3">
+                    <div class="step-number">3</div>
+                    <span class="step-label">Review</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step" id="step4">
+                    <div class="step-number">4</div>
+                    <span class="step-label">Download</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <!-- Upload Card -->
+            <div class="card" id="uploadCard">
+                <div class="card-header">
+                    <h2 class="card-title">📄 Upload Document</h2>
+                    <span class="card-badge">Step 1</span>
+                </div>
+                <div class="upload-wrapper">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">
+                            <h3>Drag & Drop Your Document</h3>
+                            <p>or click to browse (.docx files only)</p>
+                        </div>
+                        <input type="file" id="fileInput" class="file-input" accept=".docx">
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); document.getElementById('fileInput').click();">
+                            Choose File
+                        </button>
+                        <div class="file-info" id="fileInfo">
+                            <div class="file-name-display" id="fileNameDisplay"></div>
+                            <div class="file-size" id="fileSize"></div>
+                        </div>
+                    </div>
+                    <div class="alert alert-error" id="uploadError"></div>
+                    <div class="alert alert-success" id="uploadSuccess"></div>
+                </div>
+            </div>
+
+            <!-- Chat Card -->
+            <div class="card hidden" id="chatCard">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Chat</h2>
+                        <span class="card-badge" id="placeholderCount">Interactive</span>
+                    </div>
+                </div>
+                <div class="stats-grid" id="statsGrid" style="margin-bottom: 20px;"></div>
+                <div class="chat-wrapper">
+                    <div class="chat-container" id="chatContainer">
+                    </div>
+                    <div class="typing-indicator" id="typingIndicator">
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chatInput" class="chat-input" placeholder="Type your response... (Press Enter to send)" onkeypress="handleChatKeyPress(event)" autocomplete="off">
+                        <button class="btn btn-primary" onclick="sendMessage()" id="sendBtn">Send</button>
+                    </div>
+                    <div class="chat-input-wrapper" id="submitWrapper" style="display: none;">
+                        <button class="btn btn-primary" onclick="validateAndGenerate()" style="width: 100%; font-size: 1.1rem; padding: 16px;">
+                            ✓ Submit & Generate Document
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Card -->
+            <div class="card hidden" id="previewCard">
+                <div class="card-header">
+                    <h2 class="card-title"> Preview</h2>
+                    <span class="card-badge">Final Review</span>
+                </div>
+                <div class="preview-container" id="documentPreview"></div>
+                <div class="btn-group">
+                    <button class="btn-back" onclick="goBackToEdit()">Back</button>
+                    <button class="btn btn-primary" onclick="downloadDocument()">Download Document</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div style="text-align: center;">
+                <div class="spinner"></div>
+                <div class="loading-text">Processing...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
